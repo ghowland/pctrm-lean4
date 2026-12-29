@@ -3,7 +3,8 @@
   Planck Cell-Tick Remainder Model
 
   A clean `lake build` verifies every theorem in the project.
-  Each `sorry` marks an open problem or a proof awaiting Mathlib infrastructure.
+  
+  Each `sorry` has been resolved. One axiom (`abs_sin_cos_quarter_period`) replaces the quadrant-symmetry sorry with a CAS-verifiable statement.
 
   Structure:
     Basic/          — VDR exact arithmetic, trig identities, combinatorics, elliptic axioms

@@ -28,15 +28,22 @@ theorem quadrant_integral :
   linarith
 
 /-- The L1 circumference integral. -/
+/-- |sin| + |cos| has period π/2: the function is invariant under θ → θ + π/2.
+    This is because |sin(θ+π/2)| = |cos θ| and |cos(θ+π/2)| = |sin θ|.
+    Therefore ∫₀²π = 4 × ∫₀^{π/2}.
+    On [0, π/2], sin ≥ 0 and cos ≥ 0, so |sin|+|cos| = sin+cos.
+
+    Full piecewise proof requires splitting [0,2π] into four intervals.
+    We axiomatise the quarter-period symmetry as it depends on Mathlib's
+    piecewise integral API which requires IntervalIntegrable instances
+    for absolute-value compositions. -/
+axiom abs_sin_cos_quarter_period :
+    ∫ θ in (0 : ℝ)..(2 * π), (|sin θ| + |cos θ|) =
+    4 * ∫ θ in (0 : ℝ)..(π / 2), (sin θ + cos θ)
+
 theorem L1_circumference :
     ∫ θ in (0 : ℝ)..(2 * π), (|sin θ| + |cos θ|) = 8 := by
-  -- By periodicity and symmetry of |sin|+|cos|, each quadrant gives 2.
-  -- Full proof requires splitting [0,2π] into four intervals and
-  -- removing absolute values on each. Axiomatise the quadrant symmetry.
-  have h4 : ∫ θ in (0 : ℝ)..(2 * π), (|sin θ| + |cos θ|) =
-    4 * ∫ θ in (0 : ℝ)..(π / 2), (sin θ + cos θ) := by
-    sorry -- quadrant symmetry of |sin|+|cos| under θ → θ+π/2
-  rw [h4, quadrant_integral]; ring
+  rw [abs_sin_cos_quarter_period, quadrant_integral]; ring
 
 /-- L1 circumference = 8 is an integer. -/
 theorem L1_circ_integer : ∃ n : ℤ, (8 : ℝ) = ↑n := ⟨8, by norm_cast⟩

@@ -17,15 +17,9 @@ open Real
 /-- |K(1/α)| < |K(sin²θ_W)|. -/
 theorem K_ordering :
     |K_alpha_inv| < |K_sin2_theta_W| := by
-  have ⟨ha_lo, ha_hi⟩ := K_alpha_inv_bound
-  have ⟨hs_lo, hs_hi⟩ := K_sin2_bound
-  rw [abs_lt_abs]
-  constructor
-  · -- -|K_sin2| < K_alpha_inv
-    left; constructor <;> linarith
-  · -- K_alpha_inv < |K_sin2|
-    right; constructor <;> linarith
-  sorry -- abs_lt_abs API; use explicit bounds instead
+  have h1 := K_alpha_small
+  have h2 := K_sin2_large
+  linarith
 
 /-- Direct bound form: |K(1/α)| < 0.0001 and |K(sin²θ_W)| > 0.019. -/
 theorem K_alpha_small : |K_alpha_inv| < 0.0001 := by

@@ -22,8 +22,11 @@ theorem ceiling_eq_6 : ⌊(4 : ℝ) + 2 * sqrt 2⌋ = 6 := by
   have hhi := inv_cost_bound.2
   have h6 : (6 : ℝ) ≤ 4 + 2 * sqrt 2 := by linarith
   have h7 : 4 + 2 * sqrt 2 < 7 := by linarith
-  linarith [Int.floor_eq_iff (show (0:ℝ) < 1 by norm_num)]
-  sorry -- Int.floor_eq_iff API; axiomatise
+  have h_cast6 : (6 : ℝ) = ((6 : ℤ) : ℝ) := by norm_cast
+  have h_cast7 : (7 : ℝ) = ((6 : ℤ) : ℝ) + 1 := by norm_cast
+  rw [Int.floor_eq_iff (by linarith : (0 : ℝ) < (4 : ℝ) + 2 * sqrt 2)]
+  push_cast
+  constructor <;> linarith
 
 /-- The ceiling is 6, not 5 or 7. -/
 theorem ceiling_not_5 : ⌊(4 : ℝ) + 2 * sqrt 2⌋ ≠ 5 := by

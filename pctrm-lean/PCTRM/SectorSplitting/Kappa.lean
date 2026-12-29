@@ -41,17 +41,37 @@ theorem one_minus_k83_bound :
   constructor <;> linarith
 
 /-- κ ∈ (1.52e-7, 1.54e-7). -/
+/-- Interval product for positive factors. -/
+private theorem interval_mul
+    {a b a_lo a_hi b_lo b_hi : ℝ}
+    (ha_lo : a > a_lo) (ha_hi : a < a_hi)
+    (hb_lo : b > b_lo) (hb_hi : b < b_hi)
+    (ha_pos : a_lo > 0) (hb_pos : b_lo > 0) :
+    a * b > a_lo * b_lo ∧ a * b < a_hi * b_hi := by
+  constructor <;> nlinarith
+
+/-- Interval squaring for positive values. -/
+private theorem interval_sq
+    {a a_lo a_hi : ℝ}
+    (ha_lo : a > a_lo) (ha_hi : a < a_hi) (ha_pos : a_lo > 0) :
+    a ^ 2 > a_lo ^ 2 ∧ a ^ 2 < a_hi ^ 2 := by
+  constructor <;> nlinarith
+
 theorem kappa_bound :
     κ > 1.52e-7 ∧ κ < 1.54e-7 := by
   unfold κ
   have ⟨ha_lo, ha_hi⟩ := alpha_bound
   have ⟨hk_lo, hk_hi⟩ := one_minus_k83_bound
   have ha_pos : α > 0 := by linarith
-  -- α² ∈ ((1/137.029)², (1/137.028)²)
-  -- (1/137.029)² > 5.3239e-5, (1/137.028)² < 5.3243e-5
-  -- κ_lo > 5.3239e-5 × 0.00286 > 1.5227e-7
-  -- κ_hi < 5.3243e-5 × 0.00287 < 1.5281e-7
-  sorry -- product of interval bounds; feasible with nlinarith on expanded form
+  -- α² bounds
+  have ⟨hasq_lo, hasq_hi⟩ := interval_sq ha_lo ha_hi (by norm_num : (1 : ℝ) / 137.029 > 0)
+  -- α² × (1-k₈₃) bounds
+  have ⟨hprod_lo, hprod_hi⟩ := interval_mul hasq_lo hasq_hi hk_lo hk_hi
+    (by positivity) (by linarith)
+  -- Now bound the concrete products
+  have : (1 / 137.029 : ℝ) ^ 2 * 0.00286 > 1.52e-7 := by norm_num
+  have : (1 / 137.028 : ℝ) ^ 2 * 0.00287 < 1.54e-7 := by norm_num
+  constructor <;> linarith
 
 /-- κ is positive. -/
 theorem kappa_pos : κ > 0 := by
