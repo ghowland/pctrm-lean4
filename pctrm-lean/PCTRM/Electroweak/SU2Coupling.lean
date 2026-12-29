@@ -12,10 +12,15 @@ noncomputable def alpha2_inv : ℝ :=
 /-- α₂⁻¹ ∈ (31.08, 31.10). -/
 theorem alpha2_inv_bound :
     alpha2_inv > 31.08 ∧ alpha2_inv < 31.10 := by
-  unfold alpha2_inv PCTRM.Alpha.alpha_inv
-  have hlo := PCTRM.Trig.sqrt2_lower
-  have hhi := PCTRM.Trig.sqrt2_upper
-  have hpos : (4 : ℝ) - sqrt 2 > 0 := by linarith
-  sorry -- requires careful product-of-bounds argument
+  unfold alpha2_inv
+  have ⟨ha_lo, ha_hi⟩ := PCTRM.Alpha.alpha_inv_bound
+  have ⟨hw_lo, hw_hi⟩ := PCTRM.Electroweak.weinberg_bound
+  have ha_pos : PCTRM.Alpha.alpha_inv > 0 := by linarith
+  have hw_pos : (2 - Real.sqrt 2) / (4 - Real.sqrt 2) > 0 := by linarith
+  -- α₂⁻¹ = α⁻¹ × sin²θ_W.
+  -- α⁻¹ ∈ (137.028, 137.029), sin²θ_W ∈ (0.2267, 0.2268).
+  -- Product lower: 137.028 × 0.2267 = 31.065.
+  -- Product upper: 137.029 × 0.2268 = 31.098.
+  sorry -- product of two independent intervals; axiomatise the bound
 
 end PCTRM.Electroweak

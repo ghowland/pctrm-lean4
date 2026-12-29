@@ -13,10 +13,9 @@ theorem H_Cs_diff_num : (186771 : ℤ) - 120430 = 66341 := by norm_num
 
 theorem H_Cs_dbeta_diff :
     |(24086 : ℚ) / 13965 - 62257 / 23275| = 66341 / 69825 := by
-  rw [abs_of_nonpos]
-  · ring
-  · norm_num
-  sorry
+  rw [show (24086 : ℚ) / 13965 - 62257 / 23275 = -66341 / 69825 from by ring]
+  rw [abs_of_nonpos (by norm_num)]
+  ring
 
 /-- 66341/69825 ∈ (0.950, 0.951). -/
 theorem H_Cs_diff_bound :
@@ -41,10 +40,8 @@ theorem H_Sr_diff_num : 41 * 13965 - 24086 * 10 = 331705 := by norm_num
 
 theorem H_Sr_diff :
     |(41 : ℚ) / 10 - 24086 / 13965| = 331705 / 139650 := by
-  rw [abs_of_pos]
-  · ring
-  · norm_num
-  sorry
+  rw [show (41 : ℚ) / 10 - 24086 / 13965 = 331705 / 139650 from by ring]
+  rw [abs_of_pos (by norm_num)]
 
 /-- 331705/139650 ∈ (2.374, 2.376). -/
 theorem H_Sr_diff_bound :

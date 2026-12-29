@@ -21,8 +21,9 @@ theorem y0_bound :
     (1 + sqrt 2 * 0.97538) / 3 < 0.7930 := by
   have hlo := PCTRM.Trig.sqrt2_lower
   have hhi := PCTRM.Trig.sqrt2_upper
-  constructor <;> nlinarith
-  sorry
+  constructor
+  · nlinarith
+  · nlinarith
 
 /-- y₁ (muon) bounds. y₁ = (1 + √2 × (-0.6180))/3. -/
 -- y₁ ≈ (1 - 0.8741)/3 ≈ 0.04196

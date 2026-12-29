@@ -24,7 +24,14 @@ theorem K_zero : K_elliptic 0 = Real.pi / 2 := K_at_zero
 theorem K_ratio_approx :
     K_elliptic 0 / K_elliptic 0.282 > 0.980 ∧
     K_elliptic 0 / K_elliptic 0.282 < 0.982 := by
-  sorry -- requires π/2 bounds + K_0282_bound + division bounds
+  rw [K_at_zero]
+  have ⟨hKlo, hKhi⟩ := K_0282_bound
+  have hKpos : K_elliptic 0.282 > 0 := by linarith
+  have hpi_lo : Real.pi > 3.14159 := Real.pi_gt_3141592
+  have hpi_hi : Real.pi < 3.14160 := by linarith [Real.pi_lt_315]
+  constructor
+  · rw [gt_iff_lt, lt_div_iff hKpos]; nlinarith
+  · rw [div_lt_iff hKpos]; nlinarith
 
 /-- E(0.202)/K(0.202) is close to 48/49.
     E(0.202) ∈ (1.5494, 1.5495).
@@ -33,6 +40,11 @@ theorem K_ratio_approx :
 theorem EK_ratio_approx :
     E_elliptic 0.202 / K_elliptic 0.202 > 0.979 ∧
     E_elliptic 0.202 / K_elliptic 0.202 < 0.980 := by
-  sorry -- requires E_0202_bound + K_0202_bound + division bounds
+  have ⟨hElo, hEhi⟩ := E_0202_bound
+  have ⟨hKlo, hKhi⟩ := K_0202_bound
+  have hKpos : K_elliptic 0.202 > 0 := by linarith
+  constructor
+  · rw [gt_iff_lt, lt_div_iff hKpos]; nlinarith
+  · rw [div_lt_iff hKpos]; nlinarith
 
 end PCTRM.Alpha
